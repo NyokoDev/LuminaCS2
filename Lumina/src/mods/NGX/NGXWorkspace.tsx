@@ -4,6 +4,7 @@ import { Box, Layers, Search, Terminal, Check, ChevronRight, SlidersHorizontal }
 import LuminaLogo from "../../img/Lumina.svg";
 import NGXConsole from "./Console/NGXConsole";
 import NGXSaveManager from "./NGXSaveManager/NGXSaveManager";
+import { RadioPanel } from "../Radio/RadioPanel";
 import "./NGXWorkspace.scss";
 import "./NGXWorkspace.4k.scss";
 import "./NGXConfirmation.scss";
@@ -211,6 +212,7 @@ export default function NGXWorkspace() {
     const [showConsole, setShowConsole] = useState(false);
     const [consoleCommand, setConsoleCommand] = useState("");
     const [showPresets, setShowPresets] = useState(false);
+    const [showRadio, setShowRadio] = useState(false);
     const [compact, setCompact] = useState(false);
     const volumeList = strings(useValue(volumes));
     const currentVolume = asString(useValue(selectedVolume));
@@ -257,7 +259,8 @@ export default function NGXWorkspace() {
         <div className="ngx-header" onMouseDown={beginDrag}>
             <div className="ngx-brand"><img src={LuminaLogo} alt="" /><strong>Lumina NGX</strong><span className="ngx-header-divider" /><span>Workspace</span><small>BETA</small></div>
             <div className="ngx-header-actions" onMouseDown={e => e.stopPropagation()}>
-                <button className="ngx-button" type="button" onClick={() => setShowPresets(!showPresets)}><Layers />Presets</button>
+                <button className="ngx-button" type="button" aria-pressed={showRadio} onClick={() => { setShowPresets(false); setCompact(false); setShowRadio(!showRadio); }}>♫ Radio</button>
+                <button className="ngx-button" type="button" onClick={() => { setShowRadio(false); setShowPresets(!showPresets); }}><Layers />Presets</button>
                 <button className="ngx-button" type="button" onClick={() => openConsole()}><Terminal />Console</button>
                 <button className="ngx-icon-button" type="button" title={compact ? "Expand workspace" : "Collapse workspace"} onClick={() => setCompact(!compact)}><WorkspaceIcon kind={compact ? "plus" : "minus"} /></button>
             </div>
@@ -297,6 +300,7 @@ export default function NGXWorkspace() {
             </div>
             <div className="ngx-footer"><span></span><button className="ngx-button" type="button" onClick={() => openConsole()}><Terminal />Console</button></div>
         </>}
+        {showRadio && !compact && <div className="lumina-radio-ngx"><RadioPanel onClose={() => setShowRadio(false)} /></div>}
         {showPresets && !compact && <div className="ngx-preset-overlay"><NGXSaveManager onClose={() => setShowPresets(false)} /></div>}
         {removeTarget && <div className="ngx-confirm-overlay">
             <div className="ngx-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="ngx-remove-title" aria-describedby="ngx-remove-description">

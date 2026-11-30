@@ -26,6 +26,7 @@ import { FreshInstall } from "./PopUps/FreshInstall/FreshInstall";
 import { CAQuickPresets } from "./QuickPresets/CA/CAQuickPresets";
 import { TonalRangePanel } from "./TonalRangePanel";
 import { SkyAndFogPanel } from "./SkyAndFogPanel/SkyAndFogPanel";
+import { RadioPanel } from "./Radio/RadioPanel";
 import { PlanetarySettings } from "./PlanetaryPanel";
 
 
@@ -212,6 +213,7 @@ const [OnImport, OnImportChange] = useState(false);
 const [RoadPanel, setRoadPanel] = useState(false);
 const [SSAOPanel, setSSAOPanel] = useState(false);
 const [SSRPanel, setSSROPanel] = useState(false);
+const [showRadio, setShowRadio] = useState(false);
 const [UpdateCardEnabled, setUpdateCardEnabled] = useState(false);
 const [IsClicked, setIsClicked] = useState(false);
 
@@ -559,6 +561,7 @@ id="Global"
     >
 
 <DragButton />
+{showRadio && <div className="lumina-radio-classic"><RadioPanel onClose={() => setShowRadio(false)} /></div>}
 
    
 
@@ -839,6 +842,7 @@ id="Global"
 
 
 <div className="TabsRow">
+    <button type="button" className="lumina-radio-tab" title="Lumina Radio" aria-label="Lumina Radio" aria-pressed={showRadio} onClick={() => setShowRadio(!showRadio)}>♫</button>
 
 
 

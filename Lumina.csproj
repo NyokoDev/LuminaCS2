@@ -69,6 +69,7 @@
 		<AdditionalFiles Include="stylecop.json" />
 	</ItemGroup>
 	<ItemGroup>
+		<EmbeddedResource Include="Radio\Tracks\*.wav" LogicalName="Lumina.Radio.Tracks.%(Filename)%(Extension)" />
 		<EmbeddedResource Include="Cubemaps\sunflowers_cubemap.png" />
 		<EmbeddedResource Include="l10n\de-DE.csv" />
 		<EmbeddedResource Include="l10n\en-US.csv" />
