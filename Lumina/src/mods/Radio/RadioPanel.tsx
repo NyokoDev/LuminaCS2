@@ -46,7 +46,9 @@ export function RadioNowPlayingOverlay() {
     const duration = useValue(duration$) ?? 0;
     const title = Array.isArray(tracks) ? tracks[index] : undefined;
     const [bounds, setBounds] = useState<{ left: number; top: number; width: number } | null>(null);
-    const active = visible && !!title && (state === "Playing" || state === "Paused");
+    const active = visible;
+    const hasTracks = Array.isArray(tracks) && tracks.length > 0;
+    const isIdle = state !== "Playing" && state !== "Paused";
 
     useEffect(() => {
         if (!active) { setBounds(null); return; }
@@ -92,18 +94,19 @@ export function RadioNowPlayingOverlay() {
         <div className="lumina-radio-now-playing-hud" style={{ left: bounds.left + "px", top: bounds.top + "px", width: bounds.width + "px" }} onMouseDown={e => e.stopPropagation()}>
             <div className="lumina-radio-hud-icon">♫</div>
             <div className="lumina-radio-hud-info">
-                <small>{state === "Paused" ? "PAUSED" : "NOW PLAYING"} · LUMINA RADIO</small>
-                <strong>{title}</strong>
+                <small>{isIdle ? "LUMINA RADIO" : state === "Paused" ? "PAUSED · LUMINA RADIO" : "NOW PLAYING · LUMINA RADIO"}</small>
+                <strong>{isIdle ? "Nothing playing" : title || "Unknown track"}</strong>
+                {isIdle && <small>{hasTracks ? "Press play to start listening" : "No bundled tracks available"}</small>}
             </div>
             <div className="lumina-radio-hud-timeline">
-                <span>{clock(elapsed)}</span>
-                <div className="lumina-radio-hud-track"><div style={{ width: progress + "%" }} /></div>
-                <span>{clock(duration)}</span>
+                <span>{clock(isIdle ? 0 : elapsed)}</span>
+                <div className="lumina-radio-hud-track"><div style={{ width: (isIdle ? 0 : progress) + "%" }} /></div>
+                <span>{clock(isIdle ? 0 : duration)}</span>
             </div>
             <div className="lumina-radio-hud-controls">
-                <button type="button" title="Previous track" aria-label="Previous track" onClick={() => trigger(group, "RadioPrevious")}>|◀</button>
-                <button type="button" className="lumina-radio-hud-play" title={state === "Playing" ? "Pause" : "Play"} aria-label={state === "Playing" ? "Pause" : "Play"} onClick={() => trigger(group, "RadioToggle")}>{state === "Playing" ? "Ⅱ" : "▶"}</button>
-                <button type="button" title="Next track" aria-label="Next track" onClick={() => trigger(group, "RadioNext")}>▶|</button>
+                <button type="button" disabled={!hasTracks || isIdle} title="Previous track" aria-label="Previous track" onClick={() => trigger(group, "RadioPrevious")}>|◀</button>
+                <button type="button" disabled={!hasTracks} className="lumina-radio-hud-play" title={state === "Playing" ? "Pause" : "Play"} aria-label={state === "Playing" ? "Pause" : "Play"} onClick={() => trigger(group, "RadioToggle")}>{state === "Playing" ? "Ⅱ" : "▶"}</button>
+                <button type="button" disabled={!hasTracks} title="Next track" aria-label="Next track" onClick={() => trigger(group, "RadioNext")}>▶|</button>
                 <button type="button" title="Hide now playing" aria-label="Hide now playing" onClick={() => setOverlayVisible(false)}>×</button>
             </div>
         </div>
