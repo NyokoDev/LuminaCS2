@@ -51,15 +51,32 @@ export function RadioNowPlayingOverlay() {
     useEffect(() => {
         if (!active) { setBounds(null); return; }
         const update = () => {
-            const panels = document.querySelectorAll(".NGXWorkspace.ngx-modern, #Global .Panel:not(.PanelHidden), #Global .SkyAndFogPanel, #Global .SSRPanel1");
+            const panels = document.querySelectorAll(".NGXWorkspace.ngx-modern, .Global > .SkyAndFogPanel, .Global > .SSRPanel1, .Global > .Panel:not(.PanelHidden)");
+            const ordered = Array.from(panels).sort((a, b) => Number(a.classList.contains("Panel")) - Number(b.classList.contains("Panel")));
             let next: { left: number; top: number; width: number } | null = null;
-            for (let i = 0; i < panels.length; i++) {
-                const panel = panels[i];
+            for (let i = 0; i < ordered.length; i++) {
+                const panel = ordered[i];
                 const rect = panel.getBoundingClientRect();
                 const style = window.getComputedStyle(panel);
                 if (rect.width <= 0 || rect.height <= 0 || style.display === "none" || style.visibility === "hidden") continue;
-                next = { left: rect.left, top: rect.bottom, width: rect.width };
+                const rootFont = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 1;
+                const dockHeight = 80 * rootFont;
+                const viewportHeight = window.innerHeight;
+                const top = rect.bottom + dockHeight <= viewportHeight ? rect.bottom : Math.max(0, rect.top - dockHeight);
+                next = { left: rect.left, top, width: rect.width };
                 break;
+            }
+            if (!next) {
+                const sidebar = document.querySelector(".Global > .TabsRow");
+                if (sidebar) {
+                    const rect = sidebar.getBoundingClientRect();
+                    const unit = rect.width / 50;
+                    if (unit > 0) {
+                        const height = 750 * unit;
+                        const dockHeight = 80 * unit;
+                        next = { left: rect.left + 60 * unit, top: rect.top + height + dockHeight <= window.innerHeight ? rect.top + height : Math.max(0, rect.top - dockHeight), width: 800 * unit };
+                    }
+                }
             }
             setBounds(previous => previous && next && previous.left === next.left && previous.top === next.top && previous.width === next.width ? previous : next);
         };

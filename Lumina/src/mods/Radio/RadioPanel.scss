@@ -150,3 +150,9 @@
         .lumina-radio-hud-play:hover { background: #fff; }
     }
 }
+
+.lumina-radio-now-playing-hud {
+    .lumina-radio-hud-info { margin: 0 8rem; }
+    .lumina-radio-hud-timeline { flex: 0 1 22%; margin-right: 5rem; }
+    .lumina-radio-hud-controls button { width: 29rem; margin-left: 3rem; }
+}
