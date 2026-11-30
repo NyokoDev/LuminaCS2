@@ -30,7 +30,7 @@ Description.md
 <!--Dependency for the mod, can be set multiple times-->
 <Dependency Id="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
-	<ChangeLog Value="Lumina v4.1: Bug fixes, intervene game's SSAO settings to avoid the user from changing game settings when Lumina's SSAO is active. Release when it's not. Release SGCI and Contact Shadows to allow NGX intervention. NGX BUG FIXES: Fixes BUG when using NGX the UI would crash. Attempted to fix SSAO artifact lines by intercepting renderer's SSAO. Added 'Direction Count' slider.  " />
+	<ChangeLog Value="Lumina v4.2: Redesigned Sky and Fog and Tonemapping interfaces, reworked cubemap loading and HDRI management, enhanced atmospheric and sun controls, improved tonemapping and LUT functionality, added direct access to Poly Haven and featured community LUT packs, alongside various bug fixes and usability improvements. " />
 <!--ChangeLog>
 </ChangeLog-->
 <!--External links-->
