@@ -73,12 +73,13 @@
     flex-direction: column;
 
     width: 50rem;
-    height: 400rem;
+    height: 440rem;
 
     top: -900rem;
     left: 80rem;
 
-    padding: 8rem;
+    padding: 0;
+    box-sizing: border-box;
 
     border-radius: 12rem;
 
@@ -1404,4 +1405,40 @@ $hueshift-top: 80rem;
 .lumina-tonal-close {
     margin-left: 8rem;
     font-size: 20rem;
+}
+
+.TabsRow {
+    .SettingsButton, .SettingsButtonDeselected,
+    .ColorAdjustmentsButton, .ColorAdjustmentsButtonDeselected,
+    .PlanetaryButton, .PlanetaryButtonDeselected,
+    .TonemappingButton, .TonemappingButtonDeselected,
+    .SkyAndFogButton, .SkyAndFogButtonDeselected,
+    .RoadButtonSelect, .SSAOButtonSelect, .SSRButton,
+    .lumina-radio-tab {
+        position: absolute;
+        left: 7rem;
+        width: 36rem;
+        height: 36rem;
+        box-sizing: border-box;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    .SettingsButton, .SettingsButtonDeselected { top: 10rem; }
+    .ColorAdjustmentsButton, .ColorAdjustmentsButtonDeselected { top: 58rem; }
+    .PlanetaryButton, .PlanetaryButtonDeselected { top: 106rem; }
+    .TonemappingButton, .TonemappingButtonDeselected { top: 154rem; }
+    .SkyAndFogButton, .SkyAndFogButtonDeselected { top: 202rem; }
+    .RoadButtonSelect { top: 250rem; }
+    .SSAOButtonSelect { top: 298rem; }
+    .SSRButton { top: 346rem; }
+    .lumina-radio-tab {
+        top: 394rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        font-size: 25rem;
+    }
 }

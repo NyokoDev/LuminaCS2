@@ -42,68 +42,50 @@
 /* HERO */
 /* ========================================================= */
 
-.AboutHero
-{
+.AboutHero {
     position: relative;
-
     width: 100%;
-    min-height: 300rem;
-
+    min-height: 340rem;
     display: flex;
     flex-direction: row;
-
-    padding: 30rem;
-
-    border-radius: 15rem;
-
+    align-items: stretch;
+    padding: 24rem;
+    border-radius: 14rem;
     background: rgba(0,0,0,.55);
-
     box-sizing: border-box;
-
     flex-shrink: 0;
 }
 
-.AboutHeroLeft
-{
+.AboutHeroLeft {
     position: relative;
-
-    width: 400rem;
-    min-width: 400rem;
-
+    flex: 0 0 44%;
+    min-width: 0;
+    padding-right: 20rem;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-
     justify-content: center;
     align-items: center;
-
     text-align: center;
 }
 
-.AboutHeroRight
-{
+.AboutHeroRight {
     position: relative;
-
-    flex: 1;
-
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-
     justify-content: center;
-
-    padding-left: 40rem;
-
+    padding-left: 20rem;
     border-left: 1rem solid rgba(255,255,255,.1);
-
     box-sizing: border-box;
 }
 
-.LuminaLogo
-{
+.LuminaLogo {
     position: relative;
-
-    width: 180rem;
-    height: 180rem;
-
+    width: 138rem;
+    height: 138rem;
+    flex-shrink: 0;
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
@@ -111,108 +93,70 @@
     z-index: 2;
 }
 
-.LuminaTitle
-{
+.LuminaTitle {
     position: relative;
-
-    margin-top: 15rem;
-
-    font-size: 42rem;
-    font-weight: 700;
-
-    letter-spacing: 8rem;
-
-    text-align: center;
-}
-
-.LuminaTitleNGX
-{
- position: relative;
-
-    
-
-    font-size: 15rem;
-   
-
-    
-
-    text-align: center;
-}
-
-.LuminaSubtitle
-{
-    position: relative;
-
     margin-top: 10rem;
-
-    font-size: 18rem;
-
+    font-size: 36rem;
+    font-weight: 600;
+    letter-spacing: 6rem;
     text-align: center;
+}
 
+.LuminaTitleNGX {
+    position: relative;
+    width: 100%;
+    font-size: 15rem;
+    line-height: 1.35;
+    text-align: center;
+    color: #bcbcbc;
+}
+
+.LuminaSubtitle {
+    position: relative;
+    margin-top: 8rem;
+    font-size: 16rem;
+    line-height: 1.35;
+    text-align: center;
     color: #58b6ff;
 }
 
-.VersionBadge
-{
+.VersionBadge {
     position: relative;
-
-    margin-top: 20rem;
-
-    padding: 10rem 25rem;
-
-    border-radius: 10rem;
-
+    margin-top: 14rem;
+    padding: 8rem 20rem;
+    border-radius: 8rem;
     background: rgba(50,100,255,.2);
-
     text-align: center;
-
-    font-size: 18rem;
+    font-size: 16rem;
     font-weight: 600;
 }
 
-.AboutDescription
-{
+.AboutDescription {
     position: relative;
-
     width: 100%;
-
-    font-size: 20rem;
-
-    line-height: 1.5;
+    font-size: 18rem;
+    line-height: 1.45;
+    color: #e1e1e1;
 }
 
 /* ========================================================= */
 /* LUMINA TOGGLE */
 /* ========================================================= */
 
-.VolumeToggleCard
-{
-
-
-
+.VolumeToggleCard {
     position: relative;
-
     width: 100%;
-    min-height: 100rem;
-
+    min-height: 82rem;
     display: flex;
+    flex-direction: row;
     align-items: center;
-
-    margin-top: 25rem;
-
-    padding: 24rem;
-
-    border-radius: 16rem;
-
+    margin-top: 18rem;
+    padding: 12rem;
+    border-radius: 10rem;
     background: rgba(255,255,255,.04);
-
-    border: 1rem solid rgba(255,255,255,.06);
-
+    border: 1rem solid rgba(255,255,255,.08);
     box-sizing: border-box;
-
-    transition:
-        background .15s ease,
-        border-color .15s ease;
+    transition: background .15s ease, border-color .15s ease;
 }
 
 .VolumeToggleCard:hover
@@ -222,71 +166,67 @@
     border-color: rgba(88,182,255,.20);
 }
 
-.VolumeToggleInfo
-{
+.VolumeToggleInfo {
     display: flex;
     flex-direction: column;
-
-    flex: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-right: 10rem;
 }
 
-.VolumeToggleTitle
-{
-      line-height: 1;
-
-  letter-spacing: 0.1rem;
-  font-size: 20rem;
-
-  line-height: 1;
-
-  color: rgba(255, 255, 255, 0.98);
-    font-size: 20rem;
-   
+.VolumeToggleTitle {
+    font-size: 18rem;
+    line-height: 1.25;
+    color: #f4f4f4;
+    font-weight: 600;
 }
 
-.VolumeToggleSubtitle
-{
-    margin-top: 6rem;
-
+.VolumeToggleSubtitle {
+    margin-top: 5rem;
     font-size: 14rem;
-
-    opacity: .75;
+    line-height: 1.35;
+    color: #bcbcbc;
 }
 
-.VolumeToggleContainer
-{
-    margin-left: auto;
-
-    width: 140rem;
-
+.VolumeToggleContainer {
+    flex: 0 0 36rem;
+    width: 36rem;
+    height: 40rem;
     display: flex;
-
-    align-items: center;
-    justify-content: flex-end;
-}
-
-.lumina-volume-container
-{
-    position: relative;
-
-    width: 120rem;
-    height: 60rem;
-
-    display: flex;
-
     align-items: center;
     justify-content: center;
-
-    margin-left: auto;
 }
 
-.lumina-volume-toggle
-.lumina-volume-image
-{
+.lumina-volume-container {
     position: relative;
+    width: 36rem;
+    height: 36rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    cursor: pointer;
+}
 
-    transform: scale(1.15);
+.VolumeToggleCard .lumina-volume-container {
+    position: relative;
+    width: 36rem;
+    height: 36rem;
+    margin: 0;
+}
+.VolumeToggleCard .lumina-volume-toggle,
+.VolumeToggleCard .lumina-volume-image {
+    position: absolute;
+    top: 4rem;
+    left: 4rem;
+    width: 28rem;
+    height: 28rem;
+    margin: 0;
+    transform: none;
+}
+.VolumeToggleCard .lumina-volume-image {
     z-index: 3;
+    pointer-events: none;
 }
 
 
@@ -295,41 +235,30 @@
 /* FEATURES */
 /* ========================================================= */
 
-.FeatureGrid
-{
+.FeatureGrid {
     position: relative;
-
     width: 100%;
-    height: 150rem;
-
+    min-height: 104rem;
     display: flex;
     flex-direction: row;
-
-    margin-top: 20rem;
-
-    border-radius: 15rem;
-
+    margin-top: 16rem;
+    border-radius: 12rem;
     background: rgba(0,0,0,.45);
-
     overflow: hidden;
-
     flex-shrink: 0;
 }
 
-.FeatureCard
-{
+.FeatureCard {
     position: relative;
-
-    flex: 1;
-
+    flex: 1 1 0;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-
     justify-content: center;
     align-items: center;
-
+    padding: 8rem 4rem;
+    box-sizing: border-box;
     border-right: 1rem solid rgba(255,255,255,.08);
-
     text-align: center;
 }
 
@@ -338,19 +267,17 @@
     border-right: none;
 }
 
-.FeatureTitle
-{
-    font-size: 20rem;
+.FeatureTitle {
+    font-size: 18rem;
     font-weight: 600;
+    line-height: 1.2;
 }
 
-.FeatureSubtitle
-{
-    margin-top: 6rem;
-
-    opacity: .7;
-
-    font-size: 14rem;
+.FeatureSubtitle {
+    margin-top: 5rem;
+    color: #bcbcbc;
+    font-size: 13rem;
+    line-height: 1.25;
 }
 
 /* ========================================================= */
