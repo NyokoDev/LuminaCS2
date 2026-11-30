@@ -10,6 +10,7 @@ import mod from "../../mod.json";
 
 import { YourPanelComponent } from "./panel";
 import NGXWorkspace from "./NGX/NGXWorkspace";
+import { RadioNowPlayingOverlay } from "./Radio/RadioPanel";
 
 import "./luminaButton.scss";
 import styles from "../lumina.module.scss";
@@ -117,6 +118,8 @@ export const LuminaButton: ModuleRegistryExtend = (Component) => {
                 <Component {...otherProps}>
                     {children}
                 </Component>
+
+                <RadioNowPlayingOverlay />
 
                 {panelOpen && useNGXPanel && (
                     <NGXWorkspace />
