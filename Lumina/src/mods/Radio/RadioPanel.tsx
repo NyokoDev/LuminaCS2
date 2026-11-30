@@ -42,12 +42,54 @@ export function RadioNowPlayingOverlay() {
     const tracks = useValue(tracks$);
     const index = useValue(index$);
     const state = useValue(state$);
+    const elapsed = useValue(elapsed$) ?? 0;
+    const duration = useValue(duration$) ?? 0;
     const title = Array.isArray(tracks) ? tracks[index] : undefined;
+    const [bounds, setBounds] = useState<{ left: number; top: number; width: number } | null>(null);
+    const active = visible && !!title && (state === "Playing" || state === "Paused");
 
-    if (!visible || state !== "Playing" || !title) return null;
+    useEffect(() => {
+        if (!active) { setBounds(null); return; }
+        const update = () => {
+            const panels = document.querySelectorAll(".NGXWorkspace.ngx-modern, #Global .Panel:not(.PanelHidden), #Global .SkyAndFogPanel, #Global .SSRPanel1");
+            let next: { left: number; top: number; width: number } | null = null;
+            for (let i = 0; i < panels.length; i++) {
+                const panel = panels[i];
+                const rect = panel.getBoundingClientRect();
+                const style = window.getComputedStyle(panel);
+                if (rect.width <= 0 || rect.height <= 0 || style.display === "none" || style.visibility === "hidden") continue;
+                next = { left: rect.left, top: rect.bottom, width: rect.width };
+                break;
+            }
+            setBounds(previous => previous && next && previous.left === next.left && previous.top === next.top && previous.width === next.width ? previous : next);
+        };
+        update();
+        const timer = window.setInterval(update, 50);
+        return () => window.clearInterval(timer);
+    }, [active]);
+
+    if (!active || !bounds) return null;
+    const progress = duration > 0 ? Math.max(0, Math.min(100, elapsed / duration * 100)) : 0;
 
     return <Portal>
-        <div className="lumina-radio-now-playing-hud" aria-live="polite">Now playing {title}</div>
+        <div className="lumina-radio-now-playing-hud" style={{ left: bounds.left + "px", top: bounds.top + "px", width: bounds.width + "px" }} onMouseDown={e => e.stopPropagation()}>
+            <div className="lumina-radio-hud-icon">♫</div>
+            <div className="lumina-radio-hud-info">
+                <small>{state === "Paused" ? "PAUSED" : "NOW PLAYING"} · LUMINA RADIO</small>
+                <strong>{title}</strong>
+            </div>
+            <div className="lumina-radio-hud-timeline">
+                <span>{clock(elapsed)}</span>
+                <div className="lumina-radio-hud-track"><div style={{ width: progress + "%" }} /></div>
+                <span>{clock(duration)}</span>
+            </div>
+            <div className="lumina-radio-hud-controls">
+                <button type="button" title="Previous track" aria-label="Previous track" onClick={() => trigger(group, "RadioPrevious")}>|◀</button>
+                <button type="button" className="lumina-radio-hud-play" title={state === "Playing" ? "Pause" : "Play"} aria-label={state === "Playing" ? "Pause" : "Play"} onClick={() => trigger(group, "RadioToggle")}>{state === "Playing" ? "Ⅱ" : "▶"}</button>
+                <button type="button" title="Next track" aria-label="Next track" onClick={() => trigger(group, "RadioNext")}>▶|</button>
+                <button type="button" title="Hide now playing" aria-label="Hide now playing" onClick={() => setOverlayVisible(false)}>×</button>
+            </div>
+        </div>
     </Portal>;
 }
 
