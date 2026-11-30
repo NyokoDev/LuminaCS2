@@ -47,23 +47,7 @@ export function RadioNowPlayingOverlay() {
     if (!visible || state !== "Playing" || !title) return null;
 
     return <Portal>
-        <div aria-live="polite" style={{
-            position: "absolute",
-            left: "110rem",
-            bottom: "70rem",
-            maxWidth: "65%",
-            color: "#ffffff",
-            fontFamily: '"Inter Tight", "Noto Sans", sans-serif',
-            fontSize: "18rem",
-            fontWeight: 500,
-            lineHeight: 1.3,
-            textShadow: "0 1rem 4rem rgba(0,0,0,.85)",
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            pointerEvents: "none",
-            zIndex: 100
-        }}>Now playing {title}</div>
+        <div className="lumina-radio-now-playing-hud" aria-live="polite">Now playing {title}</div>
     </Portal>;
 }
 
