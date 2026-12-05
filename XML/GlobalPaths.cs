@@ -101,7 +101,7 @@ namespace Lumina.XML
                 }
                 else
                 {
-                    return "v4.2";
+                    return "v4.3";
                 }
             }
 

@@ -24,13 +24,13 @@ Description.md
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/lumina.1645623/" />
 <!--Version of the mod-->
-<ModVersion Value="v4.2" />
+<ModVersion Value="v4.3" />
 <!--Recommended version of the base game to use the mod-->
 <GameVersion Value="1.6.*" />
 <!--Dependency for the mod, can be set multiple times-->
 <Dependency Id="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
-	<ChangeLog Value="Lumina v4.2: Redesigned Sky and Fog and Tonemapping interfaces, reworked cubemap loading and HDRI management, enhanced atmospheric and sun controls, improved tonemapping and LUT functionality, added direct access to Poly Haven and featured community LUT packs, alongside various bug fixes and usability improvements. " />
+	<ChangeLog Value="Lumina v4.3: Removed Lumina Radio and all bundled audio following community feedback, reducing the mod size by approximately 500 MB. Fixed unsupported CSS selectors in the SSAO panel to prevent UI log warnings. Visual enhancement features remain unchanged." />
 <!--ChangeLog>
 </ChangeLog-->
 <!--External links-->
