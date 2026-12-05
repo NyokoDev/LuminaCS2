@@ -239,6 +239,7 @@ BUTTON
 }
 
 .ssao-quality-button:last-child { margin-right: 0; }
-.ssao-quality-button:hover:not(:disabled) { background: rgba(255,255,255,.13); }
 .ssao-quality-button.active { background: rgba(168,117,42,.35); border-color: #d39b48; color: #fff; }
-.ssao-quality-button:disabled:not(.active) { opacity: .45; }
+.ssao-quality-button:hover { background: rgba(255,255,255,.13); }
+.ssao-quality-button:disabled { background: rgba(255,255,255,.06); opacity: .45; }
+.ssao-quality-button.active:disabled { background: rgba(168,117,42,.35); opacity: 1; }
