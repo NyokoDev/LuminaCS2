@@ -73,7 +73,7 @@
     flex-direction: column;
 
     width: 50rem;
-    height: 440rem;
+    height: 400rem;
 
     top: -900rem;
     left: 80rem;
@@ -1413,8 +1413,7 @@ $hueshift-top: 80rem;
     .PlanetaryButton, .PlanetaryButtonDeselected,
     .TonemappingButton, .TonemappingButtonDeselected,
     .SkyAndFogButton, .SkyAndFogButtonDeselected,
-    .RoadButtonSelect, .SSAOButtonSelect, .SSRButton,
-    .lumina-radio-tab {
+    .RoadButtonSelect, .SSAOButtonSelect, .SSRButton {
         position: absolute;
         left: 7rem;
         width: 36rem;
@@ -1433,12 +1432,4 @@ $hueshift-top: 80rem;
     .RoadButtonSelect { top: 250rem; }
     .SSAOButtonSelect { top: 298rem; }
     .SSRButton { top: 346rem; }
-    .lumina-radio-tab {
-        top: 394rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        line-height: 1;
-        font-size: 25rem;
-    }
 }

@@ -7,7 +7,6 @@ import { VanillaComponentResolver } from "classes/VanillaComponentResolver";
 import mod from "../../mod.json";
 import { YourPanelComponent } from "./panel";
 import NGXWorkspace from "./NGX/NGXWorkspace";
-import { RadioNowPlayingOverlay } from "./Radio/RadioPanel";
 
 import "../editor_lumina.scss";
 
@@ -132,8 +131,6 @@ export const EditorButton: ModuleRegistryExtend = (Component) =>
                 <Component {...otherProps}>
                     {children}
                 </Component>
-
-                <RadioNowPlayingOverlay />
 
 
 

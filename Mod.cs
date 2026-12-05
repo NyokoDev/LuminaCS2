@@ -118,7 +118,6 @@ namespace Lumina
             updateSystem.UpdateAfter<DisableWaterSystem>(SystemUpdatePhase.MainLoop);
 
             updateSystem.UpdateAt<UISystem>(SystemUpdatePhase.UIUpdate);
-            updateSystem.UpdateAt<RadioUISystem>(SystemUpdatePhase.UIUpdate);
 
             // NGX System
             updateSystem.UpdateAt<NGXUISystem>(SystemUpdatePhase.UIUpdate);
@@ -297,7 +296,6 @@ namespace Lumina
         {
             Log.Info(nameof(this.OnDispose));
 
-            RadioUISystem.DisposeActive();
             RenderEffectsSystem.RestoreSun();
             SSAOSettingsLock.Release();
             harmony?.UnpatchAll($"{nameof(Lumina)}.{nameof(Mod)}");
