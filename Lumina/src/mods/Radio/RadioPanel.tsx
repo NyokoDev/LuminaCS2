@@ -53,11 +53,12 @@ export function RadioNowPlayingOverlay() {
     useEffect(() => {
         if (!active) { setBounds(null); return; }
         const update = () => {
-            const panels = document.querySelectorAll(".NGXWorkspace.ngx-modern, .Global > .SkyAndFogPanel, .Global > .SSRPanel1, .Global > .Panel:not(.PanelHidden)");
+            const panels = document.querySelectorAll(".NGXWorkspace.ngx-modern, .Global > .SkyAndFogPanel, .Global > .SSRPanel1, .Global > .Panel");
             const ordered = Array.from(panels).sort((a, b) => Number(a.classList.contains("Panel")) - Number(b.classList.contains("Panel")));
             let next: { left: number; top: number; width: number } | null = null;
             for (let i = 0; i < ordered.length; i++) {
                 const panel = ordered[i];
+                if (panel.classList.contains("Panel") && panel.classList.contains("PanelHidden")) continue;
                 const rect = panel.getBoundingClientRect();
                 const style = window.getComputedStyle(panel);
                 if (rect.width <= 0 || rect.height <= 0 || style.display === "none" || style.visibility === "hidden") continue;
