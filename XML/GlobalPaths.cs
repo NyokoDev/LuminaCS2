@@ -129,7 +129,7 @@ namespace Lumina.XML
         /// <summary>
         /// SupportedGameVersion, returns the supported game version..
         /// </summary>
-        public static string SupportedGameVersion = "1.7.0f1 (1452.d68f) [6384.36357]";
+        public static string SupportedGameVersion = "1.6.4f1 (1097.158a) [6360.18886]";
 
         public static string CurrentPresetPath { get; set; }
         public static bool FreshInstall { get; set; } = true;
